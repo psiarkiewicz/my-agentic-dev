@@ -161,6 +161,13 @@ You **MUST** execute a `modern-web-guidance` search or retrieve **BEFORE** creat
 **Crucial: This applies to ALL phases, including BUG FIXES and TWEAKS.**
 Never treat bug fixes or small component edits as "exempt plumbing". If a bug involves input focus, dropdowns, form state, layout wrapping, or scrolling, run `modern-web-guidance search "<specific topic>"` before authoring the fix.
 
+### Modern Web Feel by Default
+Every web UI built from this template ships smooth, responsive, and polished by default — never as an afterthought:
+- **View & screen transitions**: animate same-document view, screen, and tab changes with `document.startViewTransition` (directional types, interrupt-safe `skipTransition()`, post-update focus routing) and opt static entry pages into MPA `@view-transition { navigation: auto; }`. Keep transition mechanics reusable in shared UI infrastructure while letting each app or theme supply its own personality and pacing.
+- **Tactile micro-interactions**: give every interactive control (buttons, cards, tabs, nav items, form controls) smooth compositor-only (`opacity`, `transform`) hover highlights, crisp press-in feedback, clear `:focus-visible` rings, and sliding anchored tab indicators (CSS Anchor Positioning with static-border fallback) — strictly `CLS = 0` and faithful to `DESIGN.md`.
+- **Animated overlays & entrances**: animate `<dialog>` modals, drawers, popovers, and tooltips on entry and exit with `@starting-style`, `transition-behavior: allow-discrete`, and `overlay` (with cross-browser exit fallback), plus subtle staggered list/card entrances (`sibling-index()` with fallback) where they aid scanability.
+- **Accessible motion control**: respect `prefers-reduced-motion` by default and expose a persisted **UI Motion** preference (`System` displaying the browser's live default, `Full`, `Reduced`, `Off`) so users can opt into full motion on remote-desktop/reduced-OS environments or turn motion off cleanly.
+
 ### Execution Commands
 - **Search**:
   ```sh
