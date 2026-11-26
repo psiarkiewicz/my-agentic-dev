@@ -102,9 +102,10 @@ Every ticket (or batch of tickets, see Batch Mode) must be implemented on an iso
    - [`COMPREHENSIVE_QA_FLOW.md`](./COMPREHENSIVE_QA_FLOW.md) must be updated with end-to-end user test steps covering the newly implemented features.
    - [`USER_GUIDE.md`](./USER_GUIDE.md) (and its single-source content module) must be updated whenever any UI view, workflow, control, or domain rule changes; regenerate it with the docs script rather than editing the generated file by hand.
 5. **Ticket Resolution**: **Resolve** the ticket (see Issue Tracker).
-6. **Modern Web Guidance Audit** (for all frontend/UI/style tickets and bug fixes):
-   - Cite the specific `modern-web-guidance` guide IDs consulted (e.g. `forms`, `css-layout`, `design-token-reactivity`) in the commit message or PR summary.
+6. **Modern Web Guidance & Security Headers Audit** (for all frontend/UI/style tickets, bug fixes, and pre-deploy checks):
+   - Cite the specific `modern-web-guidance` guide IDs consulted (e.g. `forms`, `css-layout`, `design-token-reactivity`, `security`) in the commit message or PR summary.
    - Verify that modern standard platform features (e.g. native `<dialog>`, Popover API, container queries, `:has()`, `:user-valid`, `<datalist>`) are used instead of legacy polyfills or ad-hoc custom JS.
+   - **Pre-deploy CSP & clickjacking header audit**: before deploying or changing any HTML entry point, hosting config (`_headers`, `vercel.json`, `netlify.toml`, `firebase.json`), or server/proxy middleware, run a project-level audit (combining automated header tests/checks and `modern-web-guidance` `security` / `legacy-scan` where applicable) verifying every served HTML response enforces a restrictive `Content-Security-Policy` (including `frame-ancestors`), companion clickjacking protection (`X-Frame-Options`), `X-Content-Type-Options: nosniff`, and `Referrer-Policy` — failing the gate whenever CSP or clickjacking headers are missing or weakened.
 7. **Post-Testing Architecture Deepening Review (`improve-codebase-architecture`)**:
    - After all checks (typecheck, lint, test suite, build, and `chrome-devtools` MCP verification) pass and **before** the Hard Stop:
      1. Run the `improve-codebase-architecture` skill (`.agents/skills/improve-codebase-architecture/SKILL.md`, informed by `.agents/skills/codebase-design/SKILL.md`) in a subagent scoped to the ticket's modified modules and hot spots.
