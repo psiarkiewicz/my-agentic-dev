@@ -231,3 +231,7 @@ Search tool for modern web development best practices (`.agents/skills/modern-we
 ### Stitch design
 
 Stitch MCP server plus the `google-labs-code/stitch-skills` skills, for designing and tuning UI before coding it. See UI Design with Stitch above.
+
+### Chaos testing
+
+Two-layer monkey-on-a-typewriter chaos testing and adversarial fuzzing (`.agents/skills/chaos-test/SKILL.md`): fast seeded state/UI fuzzing plus real headless browser chaos sessions to uncover soft-locks, timing races, console errors, and CLS bugs.

@@ -10,6 +10,7 @@ It works with Claude Code, Cursor, OpenCode, Devin, Windsurf, Amp, Pi and other 
 |---|---|
 | [`GENERIC-AGENTS.md`](./GENERIC-AGENTS.md) | The template `AGENTS.md`: the workflow every agent follows in my repos. |
 | [`setup-env.sh`](./setup-env.sh) | Installs the skills into a target repo and seeds its `AGENTS.md` + `CLAUDE.md` symlink. |
+| [`skills/chaos-test/SKILL.md`](./skills/chaos-test/SKILL.md) | Two-layer monkey-on-a-typewriter chaos testing & adversarial fuzzing skill (deterministic state/UI fuzzer + real headless browser pass). |
 
 ### The rules in `GENERIC-AGENTS.md`
 
@@ -43,8 +44,9 @@ The script runs:
 1. `npx skills@latest add mattpocock/skills -a <agent>`: [Matt Pocock's skills](https://github.com/mattpocock/skills) (`tdd`, `diagnose`, `codebase-design`, `improve-codebase-architecture`, `to-issues`, `to-prd`, `grilling`, …).
 2. `npx modern-web-guidance@latest install`: the modern-web-guidance skill.
 3. `npx skills@latest add google-labs-code/stitch-skills -a <agent>`: the [Stitch skills](https://github.com/google-labs-code/stitch-skills) (`generate-design`, `manage-design-system`, `code-to-design`, `extract-design-md`, `design-md`, `enhance-prompt`, …). Skip it with `-S`.
-4. Copies `GENERIC-AGENTS.md` to `AGENTS.md`, with a first-line comment recording the upstream commit, and links `CLAUDE.md -> AGENTS.md`. It skips any file that already exists.
-5. Prints the Stitch MCP setup reminder (below).
+4. `npx skills@latest add <my-agentic-dev> -a <agent>`: installs the bundled custom skills from `skills/` (including `chaos-test`).
+5. Copies `GENERIC-AGENTS.md` to `AGENTS.md`, with a first-line comment recording the upstream commit, and links `CLAUDE.md -> AGENTS.md`. It skips any file that already exists.
+6. Prints the Stitch MCP setup reminder (below).
 
 Then, in the target repo:
 

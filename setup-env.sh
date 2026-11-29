@@ -13,9 +13,10 @@
 #   1. Install Matt Pocock's skills (mattpocock/skills).
 #   2. Install the modern-web-guidance skill.
 #   3. Install the Stitch design skills (google-labs-code/stitch-skills).
-#   4. Copy GENERIC-AGENTS.md to <target>/AGENTS.md (stamped with the upstream
+#   4. Install bundled custom skills from this repo (e.g. chaos-test).
+#   5. Copy GENERIC-AGENTS.md to <target>/AGENTS.md (stamped with the upstream
 #      commit) and symlink CLAUDE.md to it, unless AGENTS.md already exists.
-#   5. Remind you to connect the Stitch MCP server (needs your API key).
+#   6. Remind you to connect the Stitch MCP server (needs your API key).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -23,7 +24,7 @@ AGENT=""
 STITCH=1
 
 usage() {
-  sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'
+  sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'
 }
 
 while getopts ":a:Sh" opt; do
@@ -77,7 +78,13 @@ else
   echo "==> Skipping Stitch skills (-S)"
 fi
 
-# 4. AGENTS.md + CLAUDE.md symlink.
+# 4. Bundled custom skills from this repo (e.g. chaos-test).
+if [[ -d "$SCRIPT_DIR/skills" ]]; then
+  echo "==> Installing bundled my-agentic-dev skills"
+  add_skills "$SCRIPT_DIR"
+fi
+
+# 5. AGENTS.md + CLAUDE.md symlink.
 if [[ -e AGENTS.md ]]; then
   echo "==> AGENTS.md already exists; leaving it alone (compare with $SCRIPT_DIR/GENERIC-AGENTS.md)"
 else
