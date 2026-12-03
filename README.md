@@ -8,9 +8,22 @@ It works with Claude Code, Cursor, OpenCode, Devin, Windsurf, Amp, Pi and other 
 
 | File | Purpose |
 |---|---|
-| [`GENERIC-AGENTS.md`](./GENERIC-AGENTS.md) | The template `AGENTS.md`: the workflow every agent follows in my repos. |
-| [`setup-env.sh`](./setup-env.sh) | Installs the skills into a target repo and seeds its `AGENTS.md` + `CLAUDE.md` symlink. |
+| [`GENERIC-AGENTS.md`](./GENERIC-AGENTS.md) | Slim (< 7 KB) root `AGENTS.md` template: commands, non-negotiable gates, invariants, and pointers so agent harnesses never truncate it. |
+| [`templates/docs/agents/`](./templates/docs/agents/) | Progressive-disclosure reference docs (`testing-and-workflow.md`, `modern-web-and-ui.md`) holding full runbooks, gauntlet steps, Stitch workflow, and Known Traps. |
+| [`templates/.agents/agents/ui-auditor.md`](./templates/.agents/agents/ui-auditor.md) | Clean-context (`inheritCustomizations: false`) read-only UI/CSS & real-browser layout auditor subagent. |
+| [`templates/.agents/hooks.json`](./templates/.agents/hooks.json) | Lifecycle hooks (`pre-ui-edit-mwg.mjs` PreToolUse MWG gate + `stop-ui-verify.mjs` Stop post-UI browser verification gate). |
+| [`templates/tools/lint-agents-md.mjs`](./templates/tools/lint-agents-md.mjs) | Zero-dependency lint script enforcing root `AGENTS.md <= 7 KB`. |
+| [`setup-env.sh`](./setup-env.sh) | Installs the skills, `AGENTS.md` + `CLAUDE.md` symlink, reference docs, `ui-auditor`, hooks, and `lint-agents-md.mjs` into a target repo. |
 | [`skills/chaos-test/SKILL.md`](./skills/chaos-test/SKILL.md) | Two-layer monkey-on-a-typewriter chaos testing & adversarial fuzzing skill (deterministic state/UI fuzzer + real headless browser pass). |
+| [`skills/summarize-lessons/SKILL.md`](./skills/summarize-lessons/SKILL.md) | Distills a coding job, debugging session, testing/QA pass, refactor, or multi-step thread into a structured detailed lessons readout (`LESSON-YYYYMMDD-<TOPIC>.md`). |
+
+### Why Root `AGENTS.md` Is Capped at 7 KB (Prevention vs. Verification)
+
+Agent harnesses hard-truncate oversized root rule files around ~9 KB, silently dropping later rules. This template splits enforcement into three zero-bloat layers:
+
+- **Slim root `AGENTS.md` (`<= 7 KB`, linted by `tools/lint-agents-md.mjs`):** Keeps universal invariants, essential commands, and pointers always in context. Full runbooks live in `docs/agents/`.
+- **Prevention in the main agent (`PreToolUse` hook):** `pre-ui-edit-mwg.mjs` blocks the first UI/CSS/HTML edit in a session until `modern-web-guidance` has been consulted.
+- **Independent verification (`ui-auditor` + `Stop` hook):** `stop-ui-verify.mjs` guards turn completion when UI/CSS files changed without a subsequent real-browser layout audit (`qa:ui`/Playwright) and clean-context `ui-auditor` pass.
 
 ### The rules in `GENERIC-AGENTS.md`
 
@@ -44,7 +57,7 @@ The script runs:
 1. `npx skills@latest add mattpocock/skills -a <agent>`: [Matt Pocock's skills](https://github.com/mattpocock/skills) (`tdd`, `diagnose`, `codebase-design`, `improve-codebase-architecture`, `to-issues`, `to-prd`, `grilling`, …).
 2. `npx modern-web-guidance@latest install`: the modern-web-guidance skill.
 3. `npx skills@latest add google-labs-code/stitch-skills -a <agent>`: the [Stitch skills](https://github.com/google-labs-code/stitch-skills) (`generate-design`, `manage-design-system`, `code-to-design`, `extract-design-md`, `design-md`, `enhance-prompt`, …). Skip it with `-S`.
-4. `npx skills@latest add <my-agentic-dev> -a <agent>`: installs the bundled custom skills from `skills/` (including `chaos-test`).
+4. `npx skills@latest add <my-agentic-dev> -a <agent>`: installs the bundled custom skills from `skills/` (`chaos-test`, `summarize-lessons`).
 5. Copies `GENERIC-AGENTS.md` to `AGENTS.md`, with a first-line comment recording the upstream commit, and links `CLAUDE.md -> AGENTS.md`. It skips any file that already exists.
 6. Prints the Stitch MCP setup reminder (below).
 
