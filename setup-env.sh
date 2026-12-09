@@ -13,7 +13,7 @@
 #   1. Install Matt Pocock's skills (mattpocock/skills).
 #   2. Install the modern-web-guidance skill.
 #   3. Install the Stitch design skills (google-labs-code/stitch-skills).
-#   4. Install bundled custom skills from this repo (e.g. chaos-test, summarize-lessons).
+#   4. Install bundled custom skills from this repo (e.g. chaos-test, summarize-lessons, presso-lessons).
 #   5. Copy GENERIC-AGENTS.md to <target>/AGENTS.md (stamped with the upstream
 #      commit) and symlink CLAUDE.md to it, unless AGENTS.md already exists.
 #   6. Remind you to connect the Stitch MCP server (needs your API key).
@@ -78,7 +78,7 @@ else
   echo "==> Skipping Stitch skills (-S)"
 fi
 
-# 4. Bundled custom skills from this repo (e.g. chaos-test, summarize-lessons).
+# 4. Bundled custom skills from this repo (e.g. chaos-test, summarize-lessons, presso-lessons).
 if [[ -d "$SCRIPT_DIR/skills" ]]; then
   echo "==> Installing bundled my-agentic-dev skills"
   add_skills "$SCRIPT_DIR"

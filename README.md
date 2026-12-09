@@ -16,6 +16,7 @@ It works with Claude Code, Cursor, OpenCode, Devin, Windsurf, Amp, Pi and other 
 | [`setup-env.sh`](./setup-env.sh) | Installs the skills, `AGENTS.md` + `CLAUDE.md` symlink, reference docs, `ui-auditor`, hooks, and `lint-agents-md.mjs` into a target repo. |
 | [`skills/chaos-test/SKILL.md`](./skills/chaos-test/SKILL.md) | Two-layer monkey-on-a-typewriter chaos testing & adversarial fuzzing skill (deterministic state/UI fuzzer + real headless browser pass). |
 | [`skills/summarize-lessons/SKILL.md`](./skills/summarize-lessons/SKILL.md) | Distills a coding job, debugging session, testing/QA pass, refactor, or multi-step thread into a structured detailed lessons readout (`LESSON-YYYYMMDD-<TOPIC>.md`). |
+| [`skills/presso-lessons/SKILL.md`](./skills/presso-lessons/SKILL.md) | Distills multi-build agentic history, harness/recipe audits, and user fix loops into conference-presentation material with durable evidence breadcrumbs (GitHub commit/issue URLs, screenshots, transcripts, slide outlines). |
 
 ### Why Root `AGENTS.md` Is Capped at 7 KB (Prevention vs. Verification)
 
@@ -57,7 +58,7 @@ The script runs:
 1. `npx skills@latest add mattpocock/skills -a <agent>`: [Matt Pocock's skills](https://github.com/mattpocock/skills) (`tdd`, `diagnose`, `codebase-design`, `improve-codebase-architecture`, `to-issues`, `to-prd`, `grilling`, …).
 2. `npx modern-web-guidance@latest install`: the modern-web-guidance skill.
 3. `npx skills@latest add google-labs-code/stitch-skills -a <agent>`: the [Stitch skills](https://github.com/google-labs-code/stitch-skills) (`generate-design`, `manage-design-system`, `code-to-design`, `extract-design-md`, `design-md`, `enhance-prompt`, …). Skip it with `-S`.
-4. `npx skills@latest add <my-agentic-dev> -a <agent>`: installs the bundled custom skills from `skills/` (`chaos-test`, `summarize-lessons`).
+4. `npx skills@latest add <my-agentic-dev> -a <agent>`: installs the bundled custom skills from `skills/` (`chaos-test`, `summarize-lessons`, `presso-lessons`).
 5. Copies `GENERIC-AGENTS.md` to `AGENTS.md`, with a first-line comment recording the upstream commit, and links `CLAUDE.md -> AGENTS.md`. It skips any file that already exists.
 6. Prints the Stitch MCP setup reminder (below).
 
