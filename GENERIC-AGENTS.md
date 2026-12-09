@@ -44,8 +44,9 @@ Enforcement is split across **prevention (main agent + PreToolUse hook)** and **
 - **Zero layout shift (`0px` CLS):** use `scrollbar-gutter: stable` on scroll containers switching heights, `CSS Grid` + `subgrid` for sibling card rows, `@container` for narrow panes, and Top-Layer `popover="manual"` toasts for transient status acknowledgments.
 - **Branch/worktree per ticket:** never commit directly to `main` unless explicitly requested; push feature branches before pausing for human review.
 - **Upstream (`psiarkiewicz/my-agentic-dev`):** surface reusable generic rules as *Generic rule candidates* at hand-off rather than duplicating prose across repos.
+- **Ignore `presso/` during general work:** `presso/` holds conference/presentation retrospectives and screenshots (see `presso/README.md`); skip it unless running `presso-lessons` or explicitly asked.
 
 ## Customizations & Skills
 
 - **Auditors & Hooks:** `.agents/agents/ui-auditor.md`, `.agents/hooks.json` (`pre-ui-edit-mwg.mjs`, `stop-ui-verify.mjs`).
-- **Skills:** `.agents/skills/` (`modern-web-guidance`, `tdd`, `diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`, `chaos-test`, `summarize-lessons`, Stitch skills).
+- **Skills:** `.agents/skills/` (`modern-web-guidance`, `tdd`, `diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`, `chaos-test`, `summarize-lessons`, `presso-lessons`, Stitch skills).

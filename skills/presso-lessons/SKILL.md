@@ -52,15 +52,19 @@ Write a self-contained, slide-ready Markdown document using the structure below 
 8. **Durable Breadcrumbs & Evidence Index (Mandatory)** — structured retrieval tables at the bottom so a presenter can locate every source asset months later:
    - **Repository & History Anchors:** GitHub repo URL, branch(es), exact `base..head` SHA range, `git log` command to reproduce the audit, and GitHub blob permalinks at `<head-sha>` for inspected harness/recipe files.
    - **Commit & Issue Permalink Table:** every cited commit (`https://github.com/<owner>/<repo>/commit/<sha>`) and issue/PR (`https://github.com/<owner>/<repo>/issues/<n>`).
-   - **Screenshot & Artifact Manifest:** every screenshot filename, timestamp/turn, what it depicts, related commit/issue URL, and exact local path, plus a copy-pasteable shell snippet to archive all referenced screenshots and the Markdown doc into a durable folder (e.g., `~/presso-assets/<repo>-<YYYY-MM>/`).
+   - **Screenshot & Artifact Manifest:** copy every referenced screenshot/artifact into `<repo-root>/presso/<YYYY-MM-DD>-<topic>/screenshots/` using numbered, descriptive filenames (`01-<slug>.<ext>`), embed them via relative paths (`./screenshots/...`) so GitHub renders them natively, and list each file's descriptive name, original source filename, timestamp, depiction, and related commit/issue URL.
    - **Session Provenance:** conversation ID (`conversation://<id>`), transcript file path(s), and any subagent audit logs worth revisiting.
 
-**Done when:** every claim cites a verifiable commit/issue/file link, every cited screenshot exists in the Breadcrumb Manifest with its exact path, and zero unverified URLs or invented metrics appear.
+**Done when:** every claim cites a verifiable commit/issue/file link, every cited screenshot is copied into `presso/<YYYY-MM-DD>-<topic>/screenshots/` and listed in the Breadcrumb Manifest, and zero unverified URLs or invented metrics appear.
 
-## Phase 4: Save & Hand Off
+## Phase 4: Save to `<repo-root>/presso/` & Hand Off
 
-1. **Destination path:**
-   - Use the user's requested path if given.
-   - When writing a Jetski conversation artifact, write `<artifact-dir>/presso-lessons-<YYYYMMDD>-<topic>.md` with `UserFacing: true`.
-   - When saving inside a repository, write `docs/lessons/PRESSO-YYYYMMDD-<TOPIC>.md` (or `.scratch/presso/` if kept local/untracked).
-2. **Hand off concisely:** link the generated file (paired with the Interactive Artifacts link when applicable), note where screenshots/breadcrumbs are indexed, and offer concrete next actions (archiving screenshots to a durable talk folder, exporting a slide deck, or implementing the P0 harness upgrades).
+1. **Repository storage layout (always store inside the project's GitHub repository):**
+   - Root folder: `<repo-root>/presso/`
+   - Pack folder: `<repo-root>/presso/<YYYY-MM-DD>-<topic>/`
+     - Main write-up: `<repo-root>/presso/<YYYY-MM-DD>-<topic>/<topic>.md`
+     - Copied visual evidence: `<repo-root>/presso/<YYYY-MM-DD>-<topic>/screenshots/01-<slug>.<ext>`
+   - Ensure `<repo-root>/presso/README.md` exists (create it on first run, and append the new pack to its index table on subsequent runs). Put an explicit **Agent Ignore Notice** at the very top of `presso/README.md` telling future coding agents to skip `presso/` when scanning, refactoring, or doing general repository work (read/write it only when running `presso-lessons` or explicitly asked to work on presentation materials).
+2. **Verify & keep clean:** run the repo's lint check (e.g., `pnpm lint`) if present to confirm `presso/` does not break static checks, and keep relative markdown links valid on GitHub.
+3. **Optional conversation artifact mirror:** when running in an environment with a UI artifact pane (e.g., Jetski), you may also mirror a user-facing artifact pointing to the committed `presso/` pack.
+4. **Hand off concisely:** link the saved `presso/` write-up and `presso/README.md`, report the commit/push status, and offer concrete next actions (turning the outline into a slide deck, or implementing the P0 harness upgrades).
