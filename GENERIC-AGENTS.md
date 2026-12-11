@@ -22,6 +22,7 @@ Guidance for coding agents working in this repository (`CLAUDE.md` is a symlink 
 - Typecheck & build: `<e.g. pnpm build>`
 - Lint (includes 7 KB `AGENTS.md` cap): `node tools/lint-agents-md.mjs && <linter>`
 - Real-browser UI layout & zero-CLS audit: `<e.g. pnpm qa:ui>`
+- Perceptual DELIGHT-QA (audio/animation smoothness, `1.5×` HiDPI warnings, scroll-lock & framing): `<e.g. pnpm qa:delight>`
 
 ## Non-Negotiable Frontend & Verification Gates
 
@@ -32,21 +33,23 @@ Enforcement is split across **prevention (main agent + PreToolUse hook)** and **
    - Mechanically enforced on the first UI edit per session by `.agents/hooks.json` (`pre-ui-edit-mwg.mjs`).
 2. **After any UI/CSS edit (never trust jsdom/happy-dom for layout):**
    - DOM stand-ins return `0` for `getBoundingClientRect()`. Always verify in real headless Chromium:
-     - Run the project's Playwright layout audit (`qa:ui`) asserting `scrollWidth <= clientWidth + 1`, sibling row alignment (`<= 1.5px`), zero overlap, and `<= 1.0px` CLS across tab switches and control toggles.
+     - Run the project's Playwright layout audit (`qa:ui`) at desktop, mobile, and fractional `1.5×` HiDPI DPR asserting zero console `error` **and** `warning` messages (WebGL/canvas overflows log as warnings), `scrollWidth <= clientWidth + 1`, sibling row alignment (`<= 1.5px`), zero overlap, and `<= 1.0px` CLS across tab switches and control toggles.
      - Invoke the clean-context **`ui-auditor`** subagent (`.agents/agents/ui-auditor.md`) to audit the diff, run browser checks, and visually inspect fresh screenshots (`0 HIGH` findings required).
    - Mechanically guarded before finishing a turn by `.agents/hooks.json` (`stop-ui-verify.mjs`).
-3. **Before commit / PR / hand-off:**
+3. **Polish passes (`DELIGHT-QA` adversarial loop):**
+   - For feel/polish milestones, run the clean-context adversarial **`delight-qa`** subagent (`.agents/agents/delight-qa.md`) to probe audio cuts/choppiness, `rAF` animation smoothness & settle-snap, scroll preservation, and framing, file deduplicated tracker bugs, and iterate until it returns **`DELIGHT_CLEAN`**.
+4. **Before commit / PR / hand-off:**
    - Run typecheck, lint (including `lint-agents-md.mjs`), tests, production build, and live browser checks. Report only commands actually run after the final edit.
 
 ## Core UI & Engineering Invariants
 
 - **Never truncate domain labels with `text-overflow: ellipsis`:** fix grid sizing, column width, or wrapping instead.
-- **Zero layout shift (`0px` CLS):** use `scrollbar-gutter: stable` on scroll containers switching heights, `CSS Grid` + `subgrid` for sibling card rows, `@container` for narrow panes, and Top-Layer `popover="manual"` toasts for transient status acknowledgments.
+- **Zero layout shift (`0px` CLS) & locked scroll:** use `scrollbar-gutter: stable` on scroll containers switching heights, `CSS Grid` + `subgrid` for sibling card rows, `@container` for narrow panes, Top-Layer `popover="manual"` toasts for transient status acknowledgments, and preserve scroll offsets across selection/dropdown re-renders (`|ΔscrollTop| <= 8px`).
 - **Branch/worktree per ticket:** never commit directly to `main` unless explicitly requested; push feature branches before pausing for human review.
 - **Upstream (`psiarkiewicz/my-agentic-dev`):** surface reusable generic rules as *Generic rule candidates* at hand-off rather than duplicating prose across repos.
 - **Ignore `presso/` during general work:** `presso/` holds conference/presentation retrospectives and screenshots (see `presso/README.md`); skip it unless running `presso-lessons` or explicitly asked.
 
 ## Customizations & Skills
 
-- **Auditors & Hooks:** `.agents/agents/ui-auditor.md`, `.agents/hooks.json` (`pre-ui-edit-mwg.mjs`, `stop-ui-verify.mjs`).
-- **Skills:** `.agents/skills/` (`modern-web-guidance`, `tdd`, `diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`, `chaos-test`, `summarize-lessons`, `presso-lessons`, Stitch skills).
+- **Auditors & Hooks:** `.agents/agents/ui-auditor.md`, `.agents/agents/delight-qa.md`, `.agents/hooks.json` (`pre-ui-edit-mwg.mjs`, `stop-ui-verify.mjs`).
+- **Skills:** `.agents/skills/` (`modern-web-guidance`, `delight-qa-loop`, `tdd`, `diagnosing-bugs`, `codebase-design`, `improve-codebase-architecture`, `chaos-test`, `summarize-lessons`, `presso-lessons`, Stitch skills).
