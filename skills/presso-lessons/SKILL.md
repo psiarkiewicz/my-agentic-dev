@@ -18,7 +18,7 @@ Turn one or more recent build arcs into **conference-ready retrospective materia
 
 Inspect the workspace, git history, issue tracker, and harness before classifying anything:
 
-1. **Multi-build git trail** — run `git log -n 40..60 --format="%h %ad %s" --date=short` (and `git remote -v` + `git rev-parse HEAD`) to span the current build plus the preceding 2–3 build arcs. Record the exact `base..head` SHA range and remote HTTPS URL.
+1. **Multi-build git trail & LOC volume** — run `git log -n 40..60 --format="%h %ad %s" --date=short`, `git remote -v`, `git rev-parse HEAD`, and compute exact commit counts plus lines added, deleted, net, and churned (`added + deleted`) across `<base>..<head>` via `git log --no-merges --numstat` (reporting code-only and all-text totals). Record the exact `base..head` SHA range and remote HTTPS URL.
 2. **Issue / PR provenance** — query linked issues/PRs (e.g., `gh issue list --state all --limit 25` or local ticket tracker) to collect exact canonical URLs and statuses.
 3. **Current harness & recipes** — read root `AGENTS.md` / `CLAUDE.md`, lifecycle hooks (`.agents/hooks.json`), custom auditors (`.agents/agents/*`), CI/QA scripts (`package.json`), and any project recipes (`docs/recipes/*`).
 4. **Visual & session artifacts** — inventory all screenshots, recordings, and logs from the thread (e.g., user-uploaded screenshots, `qa-artifacts/`, conversation transcript paths, and conversation IDs). Inspect any unreviewed screenshots before citing them.
