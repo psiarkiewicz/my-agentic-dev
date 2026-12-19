@@ -40,6 +40,7 @@ Enforcement is split across **prevention (main agent + PreToolUse hook)** and **
    - For feel/polish milestones, run the clean-context adversarial **`delight-qa`** subagent (`.agents/agents/delight-qa.md`) to probe audio cuts/choppiness, `rAF` animation smoothness & settle-snap, scroll preservation, and framing, file deduplicated tracker bugs, and iterate until it returns **`DELIGHT_CLEAN`**.
 4. **Before commit / PR / hand-off:**
    - Run typecheck, lint (including `lint-agents-md.mjs`), tests, production build, and live browser checks. Report only commands actually run after the final edit.
+   - **If integrating another branch (`merge`/`rebase`/`cherry-pick`):** verify every feature landed on the *other* branch after divergence still works (see `docs/agents/testing-and-workflow.md` §3d).
 
 ## Core UI & Engineering Invariants
 
