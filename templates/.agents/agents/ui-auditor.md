@@ -23,6 +23,8 @@ You are a strict, independent UI & Frontend Auditor running in a clean context w
    - Scrollable panes switching between tall and short tabs without `scrollbar-gutter: stable`.
    - Multi-column sibling cards lacking `subgrid` or consistent horizontal row alignment, or narrow panes lacking `@container` breakpoints.
    - Clipped `<input>` values or fixed-width boxes overflowing at desktop viewports.
+   - Dynamic accent/status modal headers missing lightness clamping (`oklch(from ... min(l, ...))`) for bright palettes (`< 4.5:1` WCAG AA contrast) or using hardcoded negative margins that bleed past modal card bounds on narrow mobile viewports.
+   - Confirmation prompts asking to spend/consume finite resources (tokens, credits, quota) without stating the user's current balance (`N` total / `N → N-1`).
 3. **Run real-browser layout verification (never trust jsdom/happy-dom):**
    - DOM stand-ins return `0` for `getBoundingClientRect()`. Run the repo's real-browser layout audit command (e.g., `pnpm qa:ui` or Playwright) asserting `scrollWidth <= clientWidth + 1`, sibling row alignment (`<= 1.5px`), zero overlap, and `<= 1.0px` CLS.
    - Run the `AGENTS.md` size check (`node tools/lint-agents-md.mjs`) if `AGENTS.md` was edited.
